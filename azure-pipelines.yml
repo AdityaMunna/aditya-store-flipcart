@@ -1,0 +1,19 @@
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  imageName: 'adityatest728/aditya-store'
+  imageTag: 'v1'
+
+steps:
+  - task: Bash@3
+    displayName: 'Docker Login, Build and Push (linux/amd64)'
+    inputs:
+      targetType: 'inline'
+      script: |
+        echo "$(DOCKER_PASSWORD)" | docker login -u "$(DOCKER_USERNAME)" --password-stdin
+        docker build --platform linux/amd64 -t $(imageName):$(imageTag) .
+        docker push $(imageName):$(imageTag)
