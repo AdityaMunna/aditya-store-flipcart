@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN pip install --no-cache-dir --timeout 180 --retries 15 -r requirements.txt
+RUN pip install --no-cache-dir --no-index --find-links=wheels -r requirements.txt
 
 EXPOSE 5000
 
